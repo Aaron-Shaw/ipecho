@@ -1,5 +1,43 @@
 // server.js
 import {createServer} from "http";
+import { Route53Client, ChangeResourceRecordSetsCommand } from "@aws-sdk/client-route-53"; // ES Modules import
+
+const config = {
+    region: "us-west-2",
+    credentials: {
+        accessKeyId: process.env.accessKeyId,
+        secretAccessKey: process.env.secretAccessKey
+    }
+};
+const client = new Route53Client(config);
+
+const input = (ip) => {
+   return {
+        ChangeBatch: {
+            Changes: [
+                {
+                    Action: "UPSERT",
+                    ResourceRecordSet: {
+                        Name: "books.shaw.me.uk.",
+                        ResourceRecords: [
+                            {
+                                Value: `${ip}`
+                            }
+                        ],
+                        TTL: 60,
+                        Type: "A"
+                    }
+                }
+            ],
+                Comment
+        :
+            "local NAS"
+        }
+    ,
+        HostedZoneId: "Z0301658M4145HYH239Y"
+    }
+};
+
 
 const server = createServer((req, res) => {
     // Only handle GET requests
@@ -30,6 +68,8 @@ const server = createServer((req, res) => {
 
     // Send the IP address
     res.end(`Your IP address is: ${cleanIp}\n`);
+    const command = new ChangeResourceRecordSetsCommand(input('${cleanIp}'));
+    client.send(command);
 });
 
 // You can also add a specific route if you want
