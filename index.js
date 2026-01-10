@@ -89,5 +89,5 @@ const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}/`);
-    console.log('Send a GET request to / or /ip to see your client IP');
+    console.log('Pls send a GET request to / or /ip to see your client IP');
 });
