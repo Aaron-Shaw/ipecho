@@ -69,7 +69,7 @@ const server = createServer((req, res) => {
     // Send the IP address
     res.end(`Your IP address is: ${cleanIp}\n`);
     console.log('Sending...');
-    const command = new ChangeResourceRecordSetsCommand(input('${cleanIp}'));
+    const command = new ChangeResourceRecordSetsCommand(input(`${cleanIp}`));
     console.log('...Sent');
     client.send(command);
 });
